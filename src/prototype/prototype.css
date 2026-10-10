@@ -1,0 +1,39 @@
+/* Clickable-prototype chrome only (screen switcher, hotspots, phone frame). Not part of the product UI. */
+.px-ui{position:fixed;left:16px;bottom:16px;z-index:2147483000;font-family:var(--ah-font-text,'Nunito',sans-serif)}
+.px-bar{display:flex;gap:4px;align-items:center;padding:4px;border-radius:999px;background:rgba(11,31,58,.92);box-shadow:0 8px 24px rgba(11,31,58,.28);backdrop-filter:blur(6px)}
+.px-btn{height:34px;min-width:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.px-btn:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.px-btn:disabled{opacity:.35;cursor:default}
+.px-btn:focus-visible{outline:2px solid #FFD75E;outline-offset:2px}
+.px-btn[aria-pressed="true"]{background:#FFD75E;color:#0B1F3A}
+.px-main{background:rgba(255,255,255,.1);max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.px-dot{width:8px;height:8px;border-radius:50%;background:#FFD75E;flex:none}
+.px-caret{opacity:.7;font-size:11px}
+.px-menu{position:absolute;left:0;bottom:50px;width:340px;max-height:min(70vh,640px);display:flex;flex-direction:column;background:#fff;border:1px solid #E3E8F0;border-radius:16px;box-shadow:0 16px 48px rgba(11,31,58,.22);overflow:hidden;color:#0B1F3A}
+.px-menu-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #E3E8F0;font-size:15px}
+.px-x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#5B6B82}
+.px-menu-body{overflow:auto;padding:8px 8px 12px}
+.px-grp p{margin:10px 8px 4px;font:800 11px/16px inherit;font-family:inherit;letter-spacing:.06em;text-transform:uppercase;color:#5B6B82}
+.px-item{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;font:600 14px/20px inherit;font-family:inherit;color:#0B1F3A;cursor:pointer}
+.px-item:hover{background:#F2F5FB}
+.px-item[aria-current="page"]{background:#EAF0FF;color:#2556DB;font-weight:800}
+/* hotspots */
+[data-go]{cursor:pointer}
+body.px-flash [data-go]{outline:2px solid rgba(53,109,255,.85)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(53,109,255,.18)!important;transition:outline-color .2s}
+body.px-hints [data-go]:hover{outline:2px dashed rgba(53,109,255,.7);outline-offset:2px}
+/* mobile frame */
+.px-phone-wrap{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:24px 0 80px;background:#E9EEF6}
+.px-phone{width:410px;height:864px;border-radius:44px;border:10px solid #0B1F3A;overflow:hidden;transform:translateZ(0);background:var(--bg);box-shadow:0 24px 60px rgba(11,31,58,.25)}
+.px-phone-scroll{height:100%;overflow:auto}
+.px-phone-scroll::-webkit-scrollbar{display:none}
+@media (max-width:480px){.px-phone-wrap{padding:0;background:none}.px-phone{width:100vw;height:100vh;border:0;border-radius:0}}
+
+.px-toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:2147482000;width:min(380px,calc(100vw - 32px))}
+/* full-screen test pages: tuck the prototype bar into a slim column on the left edge so it never covers the test footer */
+body:has(.ex) .px-ui{left:4px;bottom:auto;top:50%;transform:translateY(-50%)}
+body:has(.ex) .px-bar{flex-direction:column;padding:3px;gap:2px}
+body:has(.ex) .px-main{font-size:0;padding:0;width:34px;justify-content:center;gap:0}
+body:has(.ex) .px-main .px-caret{display:none}
+body:has(.ex) .px-btn[aria-pressed]{font-size:0;padding:0;width:34px}
+body:has(.ex) .px-btn[aria-pressed]::before{content:"◎";font-size:15px}
+body:has(.ex) .px-menu{left:46px;bottom:auto;top:50%;transform:translateY(-50%)}

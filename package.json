@@ -1,0 +1,19 @@
+{
+  "name": "aimhigh-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ứng dụng học viên AimHigh: landing, đăng nhập, dashboard, luyện đề, làm bài 4 kỹ năng, kết quả, từ vựng & game, tiến bộ, tài khoản, góc kiến thức, chatbot Aimi và 25 màn mobile.",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "vite": "5.4.10"
+  }
+}
